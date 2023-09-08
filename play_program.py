@@ -37,7 +37,7 @@ def shutdown():
     rState.con.disconnect()
 
 def play_program():
-    dash.sendAndReceive('load ros_control_ur3e_gripper_rg2_onrobot.urp')
+    dash.sendAndReceive('load tests.urp')
     time.sleep(1)
     dash.sendAndReceive('play')
 

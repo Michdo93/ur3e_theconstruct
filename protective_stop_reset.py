@@ -63,7 +63,7 @@ def protective_stop_reset():
         time.sleep(20)
         os.system('/home/theconstruct/Documents/ur3e_theconstruct/launch_ur3e_ros_drivers.sh')
         time.sleep(10)
-        dash.sendAndReceive('load ros_control_ur3e_gripper_rg2_onrobot.urp')
+        dash.sendAndReceive('load tests.urp')
         time.sleep(1)
         dash.sendAndReceive('play')
         print('ROS drivers back up')

@@ -12,7 +12,7 @@ function kill_all_children {
 }
 
 function kill_controllers {
-    PID_NUM=$(ps faux | grep "theconstruct_ur3_bringup.launch" | awk '{print $2}')
+    PID_NUM=$(ps faux | grep "humble" | awk '{print $2}')
 
     for pid in $PID_NUM
     do
