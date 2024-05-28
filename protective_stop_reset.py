@@ -19,7 +19,7 @@ import sys
 import os
 
 # UR3e IP address
-ROBOT_HOST = '192.168.1.49'
+ROBOT_HOST = '192.168.2.49'
 rtde_config = 'rtdeState.xml'
 # robotCommands = 'pnp.txt'
 
@@ -47,7 +47,7 @@ def protective_stop_reset():
         # pub.publish(collision_str)
         print('----------PROTECTIVE STOP ENABLED----------')
         print('Killing ROS Drivers... Unlocking protective stop in 3 seconds...')
-        os.system('/home/theconstruct/Documents/ur3e_theconstruct/kill_ur3e_ros_drivers.sh')
+        os.system('/home/theconstruct/shutdown_protective_stop.sh')
         time.sleep(3)
         while 'PROTECTIVE_STOP' in current_state:
             dash.sendAndReceive('unlock protective stop')
@@ -60,8 +60,8 @@ def protective_stop_reset():
         # time.sleep(1)
         # dash.sendAndReceive('play')
         # print('Waiting 30s for movement to complete. Launching ROS drivers...')
-        time.sleep(20)
-        os.system('/home/theconstruct/Documents/ur3e_theconstruct/launch_ur3e_ros_drivers.sh')
+        time.sleep(5)
+        os.system('/home/theconstruct/bringup_protective_stop.sh')
         time.sleep(10)
         dash.sendAndReceive('load ros_control_ur3e_gripper_rg2_onrobot.urp')
         time.sleep(1)

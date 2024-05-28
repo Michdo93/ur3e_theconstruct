@@ -6,7 +6,7 @@ import sys
 import logging
 
 # Enter robot IP address here.
-host = '192.168.1.49'
+host = '192.168.2.49'
 
 
 class Dashboard:

@@ -19,7 +19,8 @@ import sys
 import os
 
 # UR3e IP address
-ROBOT_HOST = '192.168.1.49'
+# ROBOT_HOST = '192.168.1.49'
+ROBOT_HOST = '192.168.2.49'
 rtde_config = 'rtdeState.xml'
 # robotCommands = 'pnp.txt'
 
