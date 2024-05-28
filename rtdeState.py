@@ -6,7 +6,7 @@ import rtde.rtde_config as rtde_config
 
 ROBOT_HOST = '192.168.0.2'
 ROBOT_PORT = 30004
-config_filename = 'rtdeState.xml'
+config_filename = '/home/theconstruct/Documents/ur3e_theconstruct/rtdeState.xml'
 
 
 class RtdeState:

@@ -7,9 +7,11 @@
 # enters protective stop mode, this program reenables
 # the controllers, loads a safe-home program, and
 # reestablishes connection with ROS drivers.
-
+import sys
+sys.path.append('/home/theconstruct/Documents/ur3e_theconstruct')
 from rtdeState import RtdeState
 from Dashboard import Dashboard
+
 
 import logging
 # import rospy
@@ -20,7 +22,7 @@ import os
 
 # UR3e IP address
 ROBOT_HOST = '192.168.1.49'
-rtde_config = 'rtdeState.xml'
+rtde_config = '/home/theconstruct/rtdeState.xml'
 # robotCommands = 'pnp.txt'
 
 def robot_boot():
@@ -46,27 +48,22 @@ def protective_stop_reset():
     if 'PROTECTIVE_STOP' in current_state:
         # pub.publish(collision_str)
         print('----------PROTECTIVE STOP ENABLED----------')
-        print('Killing ROS Drivers... Unlocking protective stop in 3 seconds...')
-        os.system('/home/theconstruct/Documents/ur3e_theconstruct/kill_ur3e_ros_drivers.sh')
-        time.sleep(3)
-        while 'PROTECTIVE_STOP' in current_state:
-            dash.sendAndReceive('unlock protective stop')
-            current_state = dash.sendAndReceive('safetystatus')
-            if 'NORMAL' in current_state:
-                break
-        # print('Robot enabled. Loading & playing go_home.urp...')
-        # time.sleep(1)
-        # dash.sendAndReceive('load go_home.urp')
-        # time.sleep(1)
-        # dash.sendAndReceive('play')
-        # print('Waiting 30s for movement to complete. Launching ROS drivers...')
-        time.sleep(20)
-        os.system('/home/theconstruct/Documents/ur3e_theconstruct/launch_ur3e_ros_drivers.sh')
-        time.sleep(10)
-        dash.sendAndReceive('load tests.urp')
+        print('Unlocking protective stop...')
+        # os.system('/home/theconstruct/Documents/ur3e_theconstruct/kill_ur3e_ros_drivers.sh')
         time.sleep(1)
-        dash.sendAndReceive('play')
-        print('ROS drivers back up')
+        # while 'PROTECTIVE_STOP' in current_state:
+        dash.sendAndReceive('unlock protective stop')
+        print('************************Unlocked')
+        time.sleep(1)
+        current_state = dash.sendAndReceive('safetystatus')
+        time.sleep(1)
+        if 'NORMAL' in current_state:
+            print(">Safety status back to normal")
+            print("loading and playing tests.urp (External control program)")
+            dash.sendAndReceive('load tests.urp')
+            time.sleep(1)
+            dash.sendAndReceive('play')
+            print('System back up!')
     # elif 'NORMAL' in current_state:
         # pub.publish(running_str)
 
